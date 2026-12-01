@@ -2,11 +2,15 @@ import { App, PluginSettingTab, Setting } from 'obsidian';
 import MyPlugin from './main';
 
 export interface MyPluginSettings {
-	mySetting: string;
+	serverURL: string;
+	username: string;
+	password: string;
 }
 
 export const DEFAULT_SETTINGS: MyPluginSettings = {
-	mySetting: 'default',
+	serverURL: 'http://localhost:4533',
+	username: '',
+	password: '',
 };
 
 export class SampleSettingTab extends PluginSettingTab {
@@ -23,16 +27,44 @@ export class SampleSettingTab extends PluginSettingTab {
 		containerEl.empty();
 
 		new Setting(containerEl)
-			.setName('Settings #1')
-			.setDesc("It's a secret")
+			.setName('Server URL')
+			.setDesc('Enter the URL of your Navidrome server')
 			.addText((text) =>
 				text
-					.setPlaceholder('Enter your secret')
-					.setValue(this.plugin.settings.mySetting)
+					.setPlaceholder('http://localhost:4533')
+					.setValue(this.plugin.settings.serverURL)
 					.onChange(async (value) => {
-						this.plugin.settings.mySetting = value;
+						this.plugin.settings.serverURL = value;
+						await this.plugin.saveSettings();
+					}),
+			);
+
+		new Setting(containerEl)
+			.setName('Username')
+			.setDesc('Enter your Navidrome username')
+			.addText((text) =>
+				text
+					.setPlaceholder('Username')
+					.setValue(this.plugin.settings.username)
+					.onChange(async (value) => {
+						this.plugin.settings.username = value;
+						await this.plugin.saveSettings();
+					}),
+			);
+
+		new Setting(containerEl)
+			.setName('Password')
+			.setDesc('Enter your Navidrome password')
+			.addText((text) =>
+				text
+					.setPlaceholder('Password')
+					.setValue(this.plugin.settings.password)
+					.onChange(async (value) => {
+						this.plugin.settings.password = value;
 						await this.plugin.saveSettings();
 					}),
 			);
 	}
+
+	
 }

@@ -1,8 +1,10 @@
-/*
+.navidrome-button {
+    border-radius: 16px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 700;
+}
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
-
-If your plugin does not need CSS, delete this file.
-
-*/
+.navidrome-button:hover {
+    background-color: #555555;
+}

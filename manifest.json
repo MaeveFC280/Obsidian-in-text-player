@@ -1,7 +1,7 @@
 {
 	"id": "navidrome-in-text-player",
 	"name": "Navidrome in-text player",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"minAppVersion": "1.15.1",
 	"description": "This plugin adds the ability to play Navidrome tracks directly from the text in your notes. ",
 	"author": "Miv",

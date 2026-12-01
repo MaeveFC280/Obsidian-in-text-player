@@ -1,4 +1,4 @@
-# Navidrome in-text playing
+# Navidrome in-text player
 
 Play songs and playlists from your Navidrome server directly within your Obsidian notes.
 

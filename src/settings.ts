@@ -1,22 +1,22 @@
 import { App, PluginSettingTab, Setting } from 'obsidian';
-import MyPlugin from './main';
+import NavidromePlugin from './main';
 
-export interface MyPluginSettings {
+export interface NavidromeSettings {
 	serverURL: string;
 	username: string;
 	password: string;
 }
 
-export const DEFAULT_SETTINGS: MyPluginSettings = {
+export const DEFAULT_SETTINGS: NavidromeSettings = {
 	serverURL: 'http://localhost:4533',
 	username: '',
 	password: '',
 };
 
-export class SampleSettingTab extends PluginSettingTab {
-	plugin: MyPlugin;
+export class NavidromeSettingTab extends PluginSettingTab {
+	plugin: NavidromePlugin;
 
-	constructor(app: App, plugin: MyPlugin) {
+	constructor(app: App, plugin: NavidromePlugin) {
 		super(app, plugin);
 		this.plugin = plugin;
 	}

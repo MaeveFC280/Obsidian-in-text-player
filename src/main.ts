@@ -1,5 +1,4 @@
 import {
-    Modal,
     Notice,
     Plugin,
     requestUrl,
@@ -8,14 +7,14 @@ import {
 
 import {
     DEFAULT_SETTINGS,
-    MyPluginSettings,
-    SampleSettingTab,
+    NavidromeSettings,
+    NavidromeSettingTab,
 } from './settings';
 
 
 export default class Navidrome_Plugin extends Plugin {
 
-    settings!: MyPluginSettings;
+    settings!: NavidromeSettings;
     audio = new Audio();
 
     private currentSong: string = '';
@@ -142,7 +141,7 @@ export default class Navidrome_Plugin extends Plugin {
         await this.loadSettings();
 
         this.addSettingTab(
-            new SampleSettingTab(this.app, this)
+            new NavidromeSettingTab(this.app, this)
         );
 
 
@@ -177,9 +176,9 @@ export default class Navidrome_Plugin extends Plugin {
                     cls: 'navidrome-button'
                 });
 
-                const title = button.createEl('span', {
-                    text: songName
-                });
+                button.createEl('span', {
+    text: songName
+});
 
                 const icon = button.createEl('span');
 
@@ -244,7 +243,7 @@ export default class Navidrome_Plugin extends Plugin {
                             setIcon(icon, 'pause');
                         }
 
-                    } catch (error) {
+                    } catch {
 
                         this.audio.pause();
                         this.currentSong = '';
@@ -297,7 +296,7 @@ export default class Navidrome_Plugin extends Plugin {
                     }
                 }
 
-            } catch (error) {
+            } catch {
 
                 this.currentIndex = 0;
                 this.queue = [];
@@ -321,7 +320,7 @@ export default class Navidrome_Plugin extends Plugin {
         this.settings = Object.assign(
             {},
             DEFAULT_SETTINGS,
-            (await this.loadData()) as Partial<MyPluginSettings>,
+            (await this.loadData()) as Partial<NavidromeSettings>,
         );
     }
 

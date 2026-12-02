@@ -7,6 +7,7 @@ Play songs and playlists from your Navidrome server directly within your Obsidia
 - Play entire playlists with automatic track progression.
 - Pause and resume playback.
 - Control everything directly from Markdown code blocks.
+- loops
 
 ## Usage
 
@@ -23,6 +24,12 @@ song: Name of the song
 ````markdown
 ```navidrome
 playlist: Name of the playlist
+```
+````
+### Loops
+````markdown
+```navidrome
+song/playlist: Name :loop
 ```
 ````
 

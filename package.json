@@ -1,6 +1,6 @@
 {
 	"name": "navidrome-in-text-player",
-	"version": "1.0.2",
+	"version": "1.1.0",
 	"description": "Play Navidrome songs and playlists directly within your notes.",
 	"main": "main.js",
 	"type": "module",

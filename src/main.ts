@@ -21,6 +21,7 @@ export default class Navidrome_Plugin extends Plugin {
     private queue: { id: string; title: string }[] = [];
     private currentIndex: number = 0;
     private currentIcon: HTMLElement | undefined;
+    private loop: boolean = false;
 
 
     async riproduzioneID(id: string): Promise<void> {
@@ -152,13 +153,14 @@ export default class Navidrome_Plugin extends Plugin {
 
                 const cd: string[] = source.split(':');
 
-                if (cd.length !== 2) {
+                if (cd.length !== 2 && cd.length !== 3) {
                     el.createEl('p', { text: 'Invalid syntax' });
                     return;
                 }
 
                 const type = cd[0]?.trim().toLowerCase();
                 const songName = cd[1]?.trim();
+                const loop = cd[2]?.trim() === 'loop';
 
                 if (!songName) {
                     el.createEl('p', { text: 'Missing name' });
@@ -182,19 +184,38 @@ export default class Navidrome_Plugin extends Plugin {
 
                 const icon = button.createEl('span');
 
-                const selection = type + ':' + songName.toUpperCase();
+                const selection = type + ':' + songName.toUpperCase() + ':' + loop;
 
+                //seleziona il tipo di icona da visualizzare in base allo stato della riproduzione
+                //TODO: fr si che il simbolo giusto sia visulizzato per un loop quando viene ripreso dopo una pausa
                 if (this.currentSong === selection && !this.audio.paused) {
                     setIcon(icon, 'pause');
                     this.currentIcon = icon;
                 } else {
-                    setIcon(icon, 'play');
+                    switch (true) {
+                        case type === 'song' && loop === true:
+                            setIcon(icon, 'repeat');
+                            break;
+
+                        case type === 'song' && loop === false:
+                            setIcon(icon, 'play');
+                            break;
+
+                        case type === 'playlist' && loop === true:
+                            setIcon(icon, 'repeat');
+                            break;
+
+                        case type === 'playlist' && loop === false:
+                            setIcon(icon, 'play');
+                            break;
+                    }
                 }
 
 
                 // Gestione del click
                 button.addEventListener('click', async () => {
                     try {
+                        this.loop = loop;
 
                         if (this.currentSong === selection) {
 
@@ -202,11 +223,23 @@ export default class Navidrome_Plugin extends Plugin {
 
                                 this.audio.pause();
 
-                                if (this.currentIcon) {
-                                    setIcon(this.currentIcon, 'play');
-                                }
+                                switch (true) {
+                                    case type === 'song' && loop === true:
+                                        setIcon(icon, 'repeat');
+                                        break;
 
-                                setIcon(icon, 'play');
+                                    case type === 'song' && loop === false:
+                                        setIcon(icon, 'play');
+                                        break;
+
+                                    case type === 'playlist' && loop === true:
+                                        setIcon(icon, 'repeat');
+                                        break;
+
+                                    case type === 'playlist' && loop === false:
+                                        setIcon(icon, 'play');
+                                        break;
+                                }
 
                             } else {
 
@@ -285,14 +318,36 @@ export default class Navidrome_Plugin extends Plugin {
 
                 } else {
 
-                    this.currentIndex = 0;
-                    this.queue = [];
-                    this.currentSong = '';
+                    if (this.loop) {
 
-                    new Notice('Track ended');
+                        if (this.queue.length > 0) {
 
-                    if (this.currentIcon) {
-                        setIcon(this.currentIcon, 'play');
+                            this.currentIndex = 0;
+
+                            const firstSong = this.queue[this.currentIndex];
+
+                            if (firstSong) {
+                                await this.riproduzioneID(firstSong.id);
+                            }
+
+                        } else {
+
+                            this.audio.currentTime = 0;
+                            await this.audio.play();
+
+                        }
+
+                    } else {
+
+                        this.currentIndex = 0;
+                        this.queue = [];
+                        this.currentSong = '';
+
+                        new Notice('Track ended');
+
+                        if (this.currentIcon) {
+                            setIcon(this.currentIcon, 'play');
+                        }
                     }
                 }
 
